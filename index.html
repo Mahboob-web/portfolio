@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Morgan · Digital Marketing Strategist</title>
+  <meta name="description" content="Digital marketing strategist specializing in SEO, paid advertising, and content strategy that drives measurable growth.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ============ DESIGN TOKENS ============ */
+    :root {
+      --bg:           #ffffff;
+      --surface:      #f8fafc;
+      --border:       #e2e8f0;
+      --text:         #0f172a;
+      --text-muted:   #64748b;
+      --accent:       #2563eb;
+      --accent-dark:  #1d4ed8;
+      --accent-light: #eff6ff;
+      --white:        #ffffff;
+      --radius-sm:    8px;
+      --radius-md:    12px;
+      --radius-lg:    20px;
+      --shadow-sm:    0 1px 4px rgba(0,0,0,.06);
+      --shadow-md:    0 4px 16px rgba(0,0,0,.08);
+      --shadow-lg:    0 16px 48px rgba(0,0,0,.1);
+    }
+
+    /* ============ RESET ============ */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button { cursor: pointer; }
+
+    /* ============ LAYOUT ============ */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============ NAVIGATION ============ */
+    nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 99;
+      transition: background .3s, border-color .3s, box-shadow .3s;
+    }
+    nav.scrolled {
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+    .logo em { font-style: normal; color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      background: var(--accent);
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 70px 0 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      flex-direction: column;
+      padding: 32px 24px;
+      gap: 8px;
+      z-index: 98;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* ============ HERO ============ */
+    .hero {
+      padding: 164px 0 120px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Dot grid background */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: .35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Soft radial glow */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(37,99,235,.07) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero > .container { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-light);
+      border: 1px solid rgba(37,99,235,.2);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 32px;
+    }
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: blink 2.2s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:.4; transform:scale(1.4); }
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 5.5vw, 72px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+    .hero h1 mark {
+      background: none;
+      color: var(--accent);
+      position: relative;
+      white-space: nowrap;
+    }
+    .hero h1 mark::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      bottom: 2px;
+      height: 3px;
+      background: var(--accent);
+      opacity: .25;
+      border-radius: 2px;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 44px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      background: var(--text);
+      padding: 14px 30px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: background .25s, transform .25s, box-shadow .25s;
+    }
+    .btn-dark:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(37,99,235,.28);
+    }
+    .btn-dark svg { flex-shrink: 0; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color .2s, gap .2s;
+    }
+    .btn-ghost:hover { color: var(--text); gap: 11px; }
+
+    .hero-divider {
+      margin-top: 72px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .stat-val {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+    .stat-val sup {
+      font-size: 20px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .stat-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ============ SECTION HEADERS ============ */
+    .sec-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .sec-title {
+      font-size: clamp(26px, 3.5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .sec-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 500px;
+    }
+    .text-center { text-align: center; }
+    .text-center .sec-sub { margin: 0 auto; }
+
+    /* ============ SERVICES ============ */
+    .services {
+      padding: 120px 0;
+      background: var(--surface);
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      transition: transform .28s, box-shadow .28s, border-color .28s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(37,99,235,.3);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-bottom: 20px;
+      flex-shrink: 0;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ============ ABOUT ============ */
+    .about { padding: 120px 0; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, #dbeafe 0%, #eff6ff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 2px dashed rgba(37,99,235,.25);
+      color: var(--accent);
+    }
+    .about-img p {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .about-float {
+      position: absolute;
+      right: -20px;
+      bottom: 28px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 22px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      min-width: 110px;
+    }
+    .about-float-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.04em;
+    }
+    .about-float-val span { color: var(--accent); }
+    .about-float-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .about-text .sec-title { text-align: left; margin-bottom: 20px; }
+
+    .about-para {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+    .tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 100px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* ============ CONTACT ============ */
+    .contact {
+      padding: 120px 0;
+      background: var(--text);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact::before {
+      content: '';
+      position: absolute;
+      top: -250px;
+      right: -150px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(37,99,235,.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .contact::after {
+      content: '';
+      position: absolute;
+      bottom: -200px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(37,99,235,.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .contact > .container { position: relative; z-index: 1; }
+
+    .contact .sec-tag   { color: rgba(255,255,255,.45); }
+    .contact .sec-title { color: var(--white); }
+    .contact .sec-sub   { color: rgba(255,255,255,.55); }
+
+    .contact-header { text-align: center; margin-bottom: 52px; }
+
+    .contact-form {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255,255,255,.6);
+      letter-spacing: .03em;
+    }
+    .field input,
+    .field textarea,
+    .field select {
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--white);
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      outline: none;
+      transition: border-color .2s, background .2s;
+      width: 100%;
+    }
+    .field input::placeholder,
+    .field textarea::placeholder { color: rgba(255,255,255,.28); }
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--accent);
+      background: rgba(255,255,255,.09);
+    }
+    .field textarea { resize: vertical; min-height: 130px; }
+    .field select option { background: #0f172a; }
+
+    .form-submit { text-align: center; margin-top: 8px; }
+    .btn-submit {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--white);
+      border: none;
+      padding: 15px 52px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background .2s, color .2s, transform .2s, box-shadow .2s;
+    }
+    .btn-submit:hover {
+      background: var(--accent-light);
+      color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(255,255,255,.12);
+    }
+    .btn-submit.sent {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      background: var(--text);
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: 30px 0;
+    }
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    footer .logo { color: var(--white); font-size: 16px; }
+
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,.35);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+    .footer-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,.35);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,.8); }
+
+    /* ============ SCROLL ANIMATIONS ============ */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    [data-reveal="fast"] { transition-duration: .45s; }
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    [data-stagger] > * {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    [data-stagger].is-visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:.05s }
+    [data-stagger].is-visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:.15s }
+    [data-stagger].is-visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:.25s }
+    [data-stagger].is-visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:.35s }
+    [data-stagger].is-visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:.45s }
+    [data-stagger].is-visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:.55s }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 960px) {
+      .grid-3       { grid-template-columns: repeat(2, 1fr); }
+      .about-grid   { grid-template-columns: 1fr; gap: 52px; }
+      .about-img    { aspect-ratio: 16/9; }
+      .about-float  { right: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger       { display: flex; }
+      .hero                { padding: 130px 0 80px; }
+      .hero-divider        { gap: 36px; margin-top: 52px; }
+      .grid-3              { grid-template-columns: 1fr; }
+      .form-row            { grid-template-columns: 1fr; }
+      .footer-row          { flex-direction: column; text-align: center; }
+      .footer-links        { gap: 16px; }
+      .hero-actions        { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav id="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="logo">Alex<em>.</em></a>
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">
+          Let's Talk
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#about"    class="mobile-link">About</a>
+    <a href="#contact"  class="mobile-link">Contact</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge" data-reveal="fast">
+        <div class="hero-badge-dot"></div>
+        Available for new projects
+      </div>
+
+      <h1 data-reveal>
+        Turning <mark>clicks</mark> into customers<br>
+        and data into real growth.
+      </h1>
+
+      <p class="hero-sub" data-reveal>
+        Digital marketing strategist with 8+ years helping startups and established brands
+        scale through smart SEO, performance ads, and campaigns that actually convert.
+      </p>
+
+      <div class="hero-actions" data-reveal>
+        <a href="#contact" class="btn-dark">
+          Work With Me
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+            <path d="M3 7.5h9M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#services" class="btn-ghost">
+          See my services
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+            <path d="M3 7.5h9M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="hero-divider" data-stagger>
+        <div>
+          <div class="stat-val"><span class="count" data-to="150">0</span><sup>+</sup></div>
+          <div class="stat-label">Brands Scaled</div>
+        </div>
+        <div>
+          <div class="stat-val">$<span class="count" data-to="8">0</span><sup>M+</sup></div>
+          <div class="stat-label">Ad Spend Managed</div>
+        </div>
+        <div>
+          <div class="stat-val"><span class="count" data-to="340">0</span><sup>%</sup></div>
+          <div class="stat-label">Average ROAS</div>
+        </div>
+        <div>
+          <div class="stat-val"><span class="count" data-to="8">0</span><sup>yr</sup></div>
+          <div class="stat-label">Experience</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-header" data-reveal>
+        <div class="sec-tag">What I Do</div>
+        <h2 class="sec-title">Services built for results</h2>
+        <p class="sec-sub">
+          Every engagement is strategy-first, data-driven, and designed to move your bottom line — not just the dashboard.
+        </p>
+      </div>
+
+      <div class="grid-3" data-stagger>
+
+        <!-- SEO -->
+        <div class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <circle cx="9.5" cy="9.5" r="6" stroke="currentColor" stroke-width="2"/>
+              <path d="M14 14l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>SEO &amp; Organic Search</h3>
+          <p>Technical audits, on-page optimization, and content strategies that drive compounding organic traffic and sustainable first-page rankings.</p>
+        </div>
+
+        <!-- PPC -->
+        <div class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <rect x="2" y="7" width="18" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M7 7V5a2 2 0 012-2h4a2 2 0 012 2v2" stroke="currentColor" stroke-width="2"/>
+              <path d="M11 11v3M9.5 12.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Paid Advertising (PPC)</h3>
+          <p>Google Ads, Meta, and LinkedIn campaigns engineered for maximum ROAS with rigorous A/B testing, creative iteration, and smart bid strategies.</p>
+        </div>
+
+        <!-- Social -->
+        <div class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <circle cx="5" cy="11" r="2.5" stroke="currentColor" stroke-width="2"/>
+              <circle cx="17" cy="5" r="2.5" stroke="currentColor" stroke-width="2"/>
+              <circle cx="17" cy="17" r="2.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M7.2 10L14.8 6.2M7.2 12L14.8 15.8" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Social Media Strategy</h3>
+          <p>Content calendars, community management, and paid social that build brand authority and convert followers into loyal, paying customers.</p>
+        </div>
+
+        <!-- Content -->
+        <div class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <rect x="3" y="3" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M7 8h8M7 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Content Marketing</h3>
+          <p>Data-backed content strategy, SEO-optimized articles, and thought leadership that attracts and nurtures leads at every funnel stage.</p>
+        </div>
+
+        <!-- Email -->
+        <div class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <rect x="2" y="5" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M2 8.5l9 6 9-6" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Email Marketing</h3>
+          <p>Automated sequences, smart segmentation, and high-converting copy that nurtures your list and drives consistent, repeatable revenue.</p>
+        </div>
+
+        <!-- Analytics -->
+        <div class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M4 18V12M8.5 18V8M13 18V10M17.5 18V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Analytics &amp; Reporting</h3>
+          <p>Custom GA4 dashboards, attribution modeling, and monthly reports that make ROI crystal clear — and show exactly what to do next.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-img-wrap" data-reveal>
+          <!-- Replace src with your photo: <img src="photo.jpg" alt="Alex Morgan" class="about-img"> -->
+          <div class="about-img">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+              <circle cx="30" cy="22" r="12" stroke="currentColor" stroke-width="2"/>
+              <path d="M6 54c0-13.255 10.745-24 24-24s24 10.745 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <p>Add your photo here</p>
+          </div>
+          <div class="about-float">
+            <div class="about-float-val">5<span>★</span></div>
+            <div class="about-float-lbl">Client rating</div>
+          </div>
+        </div>
+
+        <div class="about-text" data-reveal>
+          <div class="sec-tag">About Me</div>
+          <h2 class="sec-title">Strategy-first.<br>Results-obsessed.</h2>
+          <p class="about-para">
+            I'm Alex Morgan, a digital marketing strategist based in New York. For over 8 years, I've helped startups and established brands build marketing systems that consistently compound and drive measurable growth.
+          </p>
+          <p class="about-para">
+            My approach is simple: understand your business deeply, identify the highest-leverage opportunities, and execute with precision. No vanity metrics, no bloated retainers — just work that moves the needle.
+          </p>
+          <p class="about-para">
+            Previously led growth at two VC-backed startups, managed $8M+ in annual ad spend, and consulted for brands in e-commerce, SaaS, and professional services across three continents.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Google Ads</span>
+            <span class="tag">Meta Ads</span>
+            <span class="tag">GA4 &amp; GTM</span>
+            <span class="tag">HubSpot</span>
+            <span class="tag">Ahrefs</span>
+            <span class="tag">Klaviyo</span>
+            <span class="tag">Looker Studio</span>
+            <span class="tag">LinkedIn Ads</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-header" data-reveal>
+        <div class="sec-tag">Get In Touch</div>
+        <h2 class="sec-title">Ready to grow your brand?</h2>
+        <p class="sec-sub">Tell me about your project. I reply within 24 hours.</p>
+      </div>
+
+      <form class="contact-form" id="contactForm" data-reveal>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-name">Your Name</label>
+            <input id="f-name" type="text" placeholder="Jane Smith" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email Address</label>
+            <input id="f-email" type="email" placeholder="jane@company.com" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="f-company">Company</label>
+            <input id="f-company" type="text" placeholder="Your Company (optional)">
+          </div>
+          <div class="field">
+            <label for="f-budget">Monthly Budget</label>
+            <select id="f-budget">
+              <option value="">Select range…</option>
+              <option>Under $2,000 / mo</option>
+              <option>$2,000 – $5,000 / mo</option>
+              <option>$5,000 – $10,000 / mo</option>
+              <option>$10,000+ / mo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-msg">Tell me about your project</label>
+          <textarea id="f-msg" placeholder="What are your main marketing challenges and goals?" required></textarea>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="btn-submit" id="submitBtn">Send Message →</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <a href="#" class="logo">Alex<em>.</em></a>
+        <p class="footer-copy">© 2025 Alex Morgan. All rights reserved.</p>
+        <ul class="footer-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ===== JS ===== -->
+  <script>
+    /* --- Navbar scroll shadow --- */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 24);
+    }, { passive: true });
+
+    /* --- Mobile menu toggle --- */
+    const hamburger   = document.getElementById('hamburger');
+    const mobileMenu  = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    /* --- Scroll reveal (IntersectionObserver) --- */
+    const revealItems  = document.querySelectorAll('[data-reveal]');
+    const revealGroups = document.querySelectorAll('[data-stagger]');
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealItems .forEach(el => io.observe(el));
+    revealGroups.forEach(el => io.observe(el));
+
+    /* --- Count-up animation --- */
+    function countUp(el) {
+      const target   = +el.dataset.to;
+      const duration = 1600;
+      const fps      = 60;
+      const steps    = duration / (1000 / fps);
+      const inc      = target / steps;
+      let   current  = 0;
+
+      const tick = () => {
+        current = Math.min(current + inc, target);
+        el.textContent = Math.floor(current);
+        if (current < target) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    const statRow = document.querySelector('.hero-divider');
+    let counted = false;
+
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !counted) {
+          counted = true;
+          e.target.querySelectorAll('.count').forEach(countUp);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    if (statRow) countObserver.observe(statRow);
+
+    /* --- Start counts immediately if already visible (above fold) --- */
+    if (statRow && statRow.getBoundingClientRect().top < window.innerHeight) {
+      counted = true;
+      statRow.querySelectorAll('.count').forEach(countUp);
+    }
+
+    /* --- Contact form fake submission --- */
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = '✓ Message sent!';
+      btn.classList.add('sent');
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Send Message →';
+        btn.classList.remove('sent');
+        btn.disabled = false;
+        this.reset();
+      }, 3500);
+    });
+  </script>
+</body>
+</html>
